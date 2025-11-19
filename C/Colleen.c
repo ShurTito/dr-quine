@@ -1,19 +1,19 @@
-/*
-	Este comentario está fuera de las funciones
-*/
 #include <stdio.h>
 
-void print_code(char *s)
+/*
+   Comentario externo
+*/
+
+char *get_str()
 {
-	printf("%s%c%s%c%c\n", s, 34, s, 34, 41);
+	return "#include <stdio.h>%1$c%1$c/*%1$c   Comentario externo%1$c*/%1$c%1$cchar *get_str()%1$c{%1$c%2$creturn %3$c%4$s%3$c;%1$c}%1$c%1$cint main(void)%1$c{%1$c%2$c/*%1$c%2$c   Comentario interno%1$c%2$c*/%1$c%2$cchar *str = get_str();%1$c%2$cprintf(str, 10, 9, 34, str);%1$c}%1$c";
 }
 
-int main()
+int main(void)
 {
 	/*
-		Este comentario está dentro del main
+	   Comentario interno
 	*/
-	char *s = "/*%c%cEste comentario está fuera de las funciones%c*/%c#include <stdio.h>%c%cvoid print_code(char *s)%c{%c%cprintf(\"%cs%c%cs%c%c%c%cn\", s, 34, s, 34, 41);%c}%c%cint main()%c{%c%c/*%c%c%cEste comentario está dentro del main%c%c*/%c%cchar *s = %c%s%c;%c%cprint_code(s);%c%creturn (0);%c}";
-	print_code(s);
-	return (0);
+	char *str = get_str();
+	printf(str, 10, 9, 34, str);
 }
