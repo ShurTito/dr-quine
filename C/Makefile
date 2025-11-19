@@ -1,7 +1,9 @@
 CC = clang
 CFLAGS = -Wall -Wextra -Werror
 
-TARGETS = Colleen Grace Sully
+TARGETS = Colleen 
+
+NOCOMPILAARREGLAR = Grace Sully
 
 all: $(TARGETS)
 
