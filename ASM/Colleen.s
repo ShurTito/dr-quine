@@ -1,34 +1,33 @@
 ; Comentario fuera del entry point
 
 global main
-extern printf
+extern dprintf
 
 section .data
-	fmt db "%s%c", 0
-	code db "; Comentario fuera del entry point%c%cglobal main%cextern printf%c%csection .data%c%cfmt db %c%%s%%c%c, 0%c%ccode db %c%s%c, 0%c%csection .text%c%c; Comentario dentro de una funcion%cprint_code:%c%cpush rbp%c%cmov rbp, rsp%c%cmov rdi, fmt%c%cmov rsi, code%c%cmov rdx, 10%c%cxor rax, rax%c%ccall printf%c%cmov rdi, fmt%c%cmov rsi, code%c%cmov rdx, 0%c%cxor rax, rax%c%ccall printf%c%cpop rbp%c%cret%c%cmain:%c%cpush rbp%c%cmov rbp, rsp%c%ccall print_code%c%cxor rax, rax%c%cpop rbp%c%cret%c", 0
+	s db "; Comentario fuera del entry point%1$c%1$cglobal main%1$cextern dprintf%1$c%1$csection .data%1$c%2$cs db %3$c%4$s%3$c, 0%1$c%1$csection .text%1$c; Comentario dentro de una funcion%1$cft:%1$c%2$cpush rbp%1$c%2$cmov rbp, rsp%1$c%2$cmov edi, 1%1$c%2$cmov rsi, s%1$c%2$cmov edx, 10%1$c%2$cmov ecx, 9%1$c%2$cmov r8d, 34%1$c%2$cmov r9, s%1$c%2$cxor rax, rax%1$c%2$ccall dprintf%1$c%2$cpop rbp%1$c%2$cret%1$c%1$cmain:%1$c%2$cpush rbp%1$c%2$cmov rbp, rsp%1$c%2$ccall ft%1$c%2$cxor rax, rax%1$c%2$cpop rbp%1$c%2$cret%1$c%1$csection .note.GNU-stack noalloc noexec nowrite progbits", 0
 
 section .text
 ; Comentario dentro de una funcion
-print_code:
+ft:
 	push rbp
 	mov rbp, rsp
-	mov rdi, fmt
-	mov rsi, code
-	mov rdx, 10
+	mov edi, 1
+	mov rsi, s
+	mov edx, 10
+	mov ecx, 9
+	mov r8d, 34
+	mov r9, s
 	xor rax, rax
-	call printf
-	mov rdi, fmt
-	mov rsi, code
-	mov rdx, 0
-	xor rax, rax
-	call printf
+	call dprintf
 	pop rbp
 	ret
 
 main:
 	push rbp
 	mov rbp, rsp
-	call print_code
+	call ft
 	xor rax, rax
 	pop rbp
 	ret
+
+section .note.GNU-stack noalloc noexec nowrite progbits

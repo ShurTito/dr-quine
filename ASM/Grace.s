@@ -1,15 +1,19 @@
 ; Grace se replica en Grace_kid.s
 
 %define FILENAME "Grace_kid.s"
-%define CODE "; Grace se replica en Grace_kid.s%c%c%%define FILENAME %cGrace_kid.s%c%c%%define CODE %c%s%c%c%%define MAIN global main%cextern fopen%cextern fprintf%cextern fclose%csection .data%c%cfilename db FILENAME, 0%c%cmode db %cw%c, 0%c%cfmt db CODE, 0%csection .text%cmain:%c%cpush rbp%c%cmov rbp, rsp%c%csub rsp, 16%c%cmov rdi, filename%c%cmov rsi, mode%c%ccall fopen%c%cmov [rbp-8], rax%c%cmov rdi, rax%c%cmov rsi, fmt%c%cmov rdx, 10%c%cmov rcx, 10%c%cmov r8, 34%c%cmov r9, 34%c%cpush 0%c%cpush 10%c%cpush 10%c%cpush 34%c%cpush 34%c%cpush 10%c%cpush 10%c%cpush 10%c%cpush 10%c%cpush 10%c%cpush 10%c%cpush 10%c%cpush 10%c%cpush 10%c%cpush 10%c%cpush 34%c%cpush 34%c%cpush 10%c%cpush 10%c%cpush 10%c%cpush 10%c%cpush 10%c%cpush 10%c%cpush 10%c%cpush 10%c%cpush 10%c%cpush 10%c%cpush 10%c%cpush 10%c%cpush 10%c%cpush 10%c%cpush 10%c%cpush 10%c%cpush 10%c%cpush 10%c%cpush 10%c%cpush 10%c%cpush 10%c%cpush 10%c%cpush 10%c%cpush 10%c%cpush 10%c%cpush 10%c%cpush 10%c%cpush 10%c%cpush 10%c%cpush 10%c%cpush 10%c%cpush 10%c%cpush 10%c%cpush 10%c%cpush 10%c%cpush 10%c%cpush 10%c%cpush 10%c%cpush 10%c%cpush 10%c%cpush 10%c%cpush 10%c%cpush 10%c%cpush 10%c%cpush 10%c%cpush 10%c%cpush 10%c%cpush 10%c%cpush 10%c%cpush 10%c%cpush 10%c%cpush 10%c%cpush 10%c%cpush 10%c%cpush 10%c%cpush 10%c%cpush 10%c%cpush 10%c%cpush 10%c%cpush 10%c%cpush 10%c%cpush 10%c%cpush 10%c%cpush 10%c%cpush 10%c%cpush 10%c%cpush 10%c%cpush 10%c%cpush 10%c%cpush 10%c%cpush 10%c%cpush 10%c%cpush 10%c%cpush 10%c%cpush 10%c%cpush 10%c%cpush 10%c%cpush 10%c%cpush 10%c%cpush 10%c%cpush 10%c%cpush 10%c%cpush fmt%c%cxor rax, rax%c%ccall fprintf%c%cadd rsp, 736%c%cmov rdi, [rbp-8]%c%ccall fclose%c%cxor rax, rax%c%cadd rsp, 16%c%cpop rbp%c%cret%c%%MAIN"
-%define MAIN global main
+%define CODE "; Grace se replica en Grace_kid.s%1$c%1$c%%define FILENAME %3$cGrace_kid.s%3$c%1$c%%define CODE %3$c%4$s%3$c%1$c%%define MAIN %1$c%1$cglobal main%1$cextern fopen%1$cextern fprintf%1$cextern fclose%1$c%1$csection .data%1$c%2$cfilename db FILENAME, 0%1$c%2$cmode db %3$cw%3$c, 0%1$c%2$cs db CODE, 0%1$c%1$csection .text%1$cmain:%1$c%2$cpush rbp%1$c%2$cmov rbp, rsp%1$c%2$csub rsp, 16%1$c%2$cmov rdi, filename%1$c%2$cmov rsi, mode%1$c%2$ccall fopen%1$c%2$cmov [rbp-8], rax%1$c%2$cmov rdi, rax%1$c%2$cmov rsi, s%1$c%2$cmov edx, 10%1$c%2$cmov ecx, 9%1$c%2$cmov r8d, 34%1$c%2$cmov r9, s%1$c%2$cxor rax, rax%1$c%2$ccall fprintf%1$c%2$cmov rdi, [rbp-8]%1$c%2$ccall fclose%1$c%2$cxor rax, rax%1$c%2$cadd rsp, 16%1$c%2$cpop rbp%1$c%2$cret%1$c%1$csection .note.GNU-stack noalloc noexec nowrite progbits"
+%define MAIN 
+
+global main
 extern fopen
 extern fprintf
 extern fclose
+
 section .data
 	filename db FILENAME, 0
 	mode db "w", 0
-	fmt db CODE, 0
+	s db CODE, 0
+
 section .text
 main:
 	push rbp
@@ -20,112 +24,18 @@ main:
 	call fopen
 	mov [rbp-8], rax
 	mov rdi, rax
-	mov rsi, fmt
-	mov rdx, 10
-	mov rcx, 10
-	mov r8, 34
-	mov r9, 34
-	push 0
-	push 10
-	push 10
-	push 34
-	push 34
-	push 10
-	push 10
-	push 10
-	push 10
-	push 10
-	push 10
-	push 10
-	push 10
-	push 10
-	push 10
-	push 34
-	push 34
-	push 10
-	push 10
-	push 10
-	push 10
-	push 10
-	push 10
-	push 10
-	push 10
-	push 10
-	push 10
-	push 10
-	push 10
-	push 10
-	push 10
-	push 10
-	push 10
-	push 10
-	push 10
-	push 10
-	push 10
-	push 10
-	push 10
-	push 10
-	push 10
-	push 10
-	push 10
-	push 10
-	push 10
-	push 10
-	push 10
-	push 10
-	push 10
-	push 10
-	push 10
-	push 10
-	push 10
-	push 10
-	push 10
-	push 10
-	push 10
-	push 10
-	push 10
-	push 10
-	push 10
-	push 10
-	push 10
-	push 10
-	push 10
-	push 10
-	push 10
-	push 10
-	push 10
-	push 10
-	push 10
-	push 10
-	push 10
-	push 10
-	push 10
-	push 10
-	push 10
-	push 10
-	push 10
-	push 10
-	push 10
-	push 10
-	push 10
-	push 10
-	push 10
-	push 10
-	push 10
-	push 10
-	push 10
-	push 10
-	push 10
-	push 10
-	push 10
-	push 10
-	push fmt
+	mov rsi, s
+	mov edx, 10
+	mov ecx, 9
+	mov r8d, 34
+	mov r9, s
 	xor rax, rax
 	call fprintf
-	add rsp, 736
 	mov rdi, [rbp-8]
 	call fclose
 	xor rax, rax
 	add rsp, 16
 	pop rbp
 	ret
+
+section .note.GNU-stack noalloc noexec nowrite progbits
